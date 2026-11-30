@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Verification case studies: AXI4-Lite, APB3, SPI, FIFO, UART · Neesil</title>
-<meta name="description" content="Five open chip verification case studies with code you can run: AXI4-Lite formal proof, APB3 coverage rebuild, SPI timing checks, a formally proven FIFO and UART line testing. 56 of 56 planted bugs caught across seven blocks.">
+<meta name="description" content="Five open chip verification case studies with code you can run: AXI4-Lite formal proof, APB3 coverage rebuild, SPI timing checks, a formally proven FIFO and UART line testing. 66 of 66 planted bugs caught across eight blocks.">
 <link rel="canonical" href="https://mahakos.github.io/mahakosh.github.io/work.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Neesil">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Seven blocks, 56 planted bugs, all caught">
+<meta property="og:title" content="Eight blocks, 66 planted bugs, all caught">
 <meta property="og:description" content="Open verification case studies from Neesil, with code you can clone and run yourself.">
 <meta property="og:url" content="https://mahakos.github.io/mahakosh.github.io/work.html">
 <meta property="og:image" content="https://mahakos.github.io/mahakosh.github.io/assets/og.png">
@@ -51,6 +51,7 @@
       <a href="work.html" aria-current="page">Case studies</a>
       <a href="report.html">Sample report</a>
       <a href="start.html">Start a project</a>
+      <a href="bugseed.html">BugSeed</a>
     </nav>
     <a class="btn btn--primary btn--small" href="start.html#brief">Book a health check</a>
   </div>
@@ -61,21 +62,42 @@
   <div class="container">
     <p class="crumbs"><a href="./">Neesil</a> / Case studies</p>
     <div class="grid">
-      <h1>Seven blocks, 56 planted bugs, all caught.</h1>
+      <h1>Eight blocks, 66 planted bugs, all caught.</h1>
       <p class="lead">Client work stays under NDA, so these case studies are on our own open designs. You can clone every one of them, run it, and check each number on this page yourself.</p>
       <div class="actions"><a class="btn" href="https://github.com/mahakos/verikosh">Open the repository</a></div>
     </div>
-    <div class="strip cs-list" aria-label="Totals across all seven blocks">
-      <div><b>7</b><span>blocks verified</span></div>
-      <div><b>56/56</b><span>planted bugs caught</span></div>
-      <div><b>3</b><span>full formal proofs</span></div>
-      <div><b>350</b><span>coverage bins, all closed</span></div>
+    <div class="strip cs-list" aria-label="Totals across all eight blocks">
+      <div><b>8</b><span>blocks verified</span></div>
+      <div><b>66/66</b><span>planted bugs caught</span></div>
+      <div><b>4</b><span>full formal proofs</span></div>
+      <div><b>392</b><span>coverage bins, all closed</span></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="container">
+    <article class="grid cs" id="mtimer">
+      <div class="side">
+        <div class="plate"><div class="fig"><span class="figure">100% → 8/10</span><p>Coverage was complete. Planted bugs caught: 8 of 10. Both holes are fixed now.</p></div></div>
+        <dl><dt>Block</dt><dd>RISC-V machine timer (CLINT-style), SystemVerilog</dd><dt>Method</dt><dd>Cycle-exact model, reused APB VIP, formal proof</dd><dt>Result</dt><dd>10 of 10 planted bugs caught</dd></dl>
+      </div>
+      <div class="body">
+        <h2>RISC-V timer: when coverage said done and it wasn't</h2>
+        <h3>The problem</h3>
+        <p>Every RISC-V core needs a machine timer: a 64-bit MTIME, a 64-bit compare, and an interrupt when time reaches the compare. On a 32-bit bus both values are split into two words, and that is where the bugs live: a carry that never reaches the high word, an interrupt one tick late, a tick lost when software writes the time.</p>
+        <h3>What we built</h3>
+        <ul>
+          <li>The block in synthesizable SystemVerilog, lint-clean under Verilator, with the APB master and protocol checker reused from our APB VIP</li>
+          <li>A cycle-exact model that checks every output pin on every clock, 8 tests and 42 coverage bins</li>
+          <li>A formal proof that time moves only by the tick, and that the compare and interrupt registers change only when written</li>
+        </ul>
+        <h3>What it caught</h3>
+        <p>All 42 coverage bins closed, then 10 planted bugs caught only 8. No test wrote the high time word in the exact cycle the low word carried, and one test overwrote a wrong byte before anyone read it. Coverage had no way to see either. We added the missing case and made every test read back what it wrote. This is why we grade testbenches with planted bugs, and why we built <a href="bugseed.html">BugSeed</a>.</p>
+        <div class="links"><a class="btn btn--small" href="https://github.com/mahakos/verikosh/tree/main/mtimer">View code</a><a class="btn btn--small" href="https://github.com/mahakos/verikosh/blob/main/docs/MUTATION_REPORT.md">See the planted bugs</a></div>
+      </div>
+    </article>
+
     <article class="grid cs" id="axi4lite">
       <div class="side">
         <div class="plate"><div class="fig"><span class="figure">2</span><p>bugs caught only by the formal proof. Every simulation test passed with them in the design.</p></div></div>
@@ -211,6 +233,7 @@
         <li><a href="work.html">Case studies</a></li>
         <li><a href="report.html">Sample report</a></li>
         <li><a href="start.html">Start a project</a></li>
+        <li><a href="bugseed.html">BugSeed (free tool)</a></li>
         <li><a href="https://github.com/mahakos/verikosh">GitHub</a></li>
         <li><a href="mailto:hello.neesil@gmail.com">hello.neesil@gmail.com</a></li>
       </ul>

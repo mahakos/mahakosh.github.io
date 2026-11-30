@@ -1,0 +1,30 @@
+BugSeed Free Academic and Personal Licence, version 1.0 (30 November 2026)
+
+Copyright (c) 2026 Sai Maneesh Kumar Jonnala, trading as Neesil (Telangana, India).
+All rights reserved, except as granted below.
+
+1. Free use. You may install and run BugSeed free of charge for:
+   (a) study, coursework, theses and teaching at a school, college or university;
+   (b) non-commercial research, including research published in papers;
+   (c) personal projects and open-source projects;
+   (d) evaluating BugSeed for up to 60 days inside a company.
+
+2. Commercial use. Using BugSeed inside a company for paid design work, beyond the 60-day
+   evaluation, needs a separate written licence from Neesil (hello.neesil@gmail.com).
+   During the early-access period these are free on request.
+
+3. Results are yours. Reports, scores and tests that BugSeed writes for your design belong to
+   you. You may publish them. If you publish results, please name the tool ("BugSeed by Neesil")
+   and the version.
+
+4. What you may not do: sell, rent or sublicense BugSeed; publish or redistribute its code or
+   installer (point people to the official download page instead); remove this notice; or
+   offer BugSeed to others as a hosted service. Reading the code to understand a result is fine.
+
+5. Feedback. If you send suggestions or bug reports, Neesil may use them freely.
+
+6. No warranty. BugSeed is provided "as is", without warranty of any kind. Neesil is not liable
+   for any damages arising from its use. A high score does not guarantee a bug-free chip.
+
+7. This licence is governed by the laws of India. Neesil may publish later versions of this
+   licence; the version shipped with your copy applies to that copy.

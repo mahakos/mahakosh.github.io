@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BugSeed: free testbench strength checker for Verilog and SystemVerilog · Neesil</title>
+<meta name="description" content="BugSeed plants realistic bugs in your Verilog or SystemVerilog RTL, reruns your tests, scores your testbench and writes the test that catches each missed bug. Free for students, universities and research labs.">
+<link rel="canonical" href="https://mahakos.github.io/mahakosh.github.io/bugseed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neesil">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="BugSeed: would your tests catch a bug?">
+<meta property="og:description" content="Free testbench strength checker for Verilog and SystemVerilog, by Neesil.">
+<meta property="og:url" content="https://mahakos.github.io/mahakosh.github.io/bugseed.html">
+<meta property="og:image" content="https://mahakos.github.io/mahakosh.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13161d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&family=Noto+Sans+Telugu:wght@700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.5.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.5.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in Verilog and SystemVerilog RTL, and writes a test for each missed bug.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for academic, research, personal and open-source use"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice">
+  <div class="container">
+    <span>The first three teams get a one-week health check free.</span>
+    <span>Telangana, India. Working remotely with teams anywhere.</span>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="container">
+    <a class="brand" href="./" aria-label="Neesil home">
+      <svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true"><rect x="0.4" y="21.2" width="10.1" height="4.8" fill="currentColor"/><path d="M10 26V2h4.8L21.2 14.8V2h4.8V26h-4.8L14.8 13.2V26z" fill="currentColor"/><rect x="25.5" y="2" width="4" height="4.8" fill="currentColor"/><rect x="30" y="1" width="6.7" height="6.7" style="fill:var(--color-accent)"/></svg>
+      Neesil
+    </a>
+    <nav aria-label="Main">
+      <a href="services.html">Services</a>
+      <a href="work.html">Case studies</a>
+      <a href="report.html">Sample report</a>
+      <a href="start.html">Start a project</a>
+      <a href="bugseed.html" aria-current="page">BugSeed</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="start.html#brief">Book a health check</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <p class="crumbs"><a href="./">Neesil</a> / BugSeed</p>
+    <div class="grid">
+      <h1>Your tests pass. Would they catch a bug?</h1>
+      <p class="lead">BugSeed plants small, realistic bugs in your Verilog or SystemVerilog, one at a time, and reruns your own tests on each. You get a testbench strength score, the exact bugs your tests missed, and a ready-to-run test that catches each one. Free for students, universities, research labs and open-source projects.</p>
+      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.5.0-py3-none-any.whl" download>Download BugSeed 0.5</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
+    </div>
+    <div class="strip cs-list" aria-label="BugSeed at a glance">
+      <div><b>21% → 100%</b><span>strength of the demo testbench (20.7% exactly), before and after adding the tests BugSeed wrote</span></div>
+      <div><b>8 of 10</b><span>planted bugs caught by our own timer testbench at 100% coverage. Both holes are fixed now</span></div>
+      <div><b>Any</b><span>simulator you can run from a shell: Icarus, Verilator, VCS, Xcelium, Questa</span></div>
+      <div><b>₹0</b><span>for academic, research, personal and open-source use</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>Why isn't coverage enough?</h2>
+      <p class="lead">Coverage says a line of RTL ran during a test. It doesn't say a test would fail if that line were wrong.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>A test that runs a line is not a test that checks it</h3><p>A testbench can reach 100% code and functional coverage and still never compare the output that a bug would change. Planting a bug and seeing whether any test fails is the direct way to find out.</p></li>
+      <li><h3>We found it in our own work</h3><p>Our RISC-V machine timer testbench closed all 42 coverage bins. Then we planted 10 bugs by hand and it caught 8. One test overwrote a wrong value before reading it, and no test ever wrote the high time word in the cycle the low word carried. Both holes are fixed now, and the <a href="https://github.com/mahakos/verikosh/tree/main/mtimer">full story is in the repository</a>.</p></li>
+      <li><h3>AI-written tests need grading too</h3><p>As more testbenches and assertions are written by AI tools, someone has to check that they catch bugs and not just that they pass. Planted bugs are a fair, repeatable way to grade them.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>What does it do?</h2>
+      <p class="lead">Four steps, all on your machine. Your RTL never leaves it.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>1. Plants one bug at a time</h3><p>A flipped comparison, AND that became OR, an off-by-one constant, a forgotten register update, a condition stuck true, a wrong state in an FSM. The kind of slip a designer really makes, each in its own copy of the design.</p></li>
+      <li><h3>2. Runs your own tests</h3><p>Whatever command you already use: <code>make</code> with cocotb, a Verilator or Icarus testbench, a UVM run on VCS, Xcelium or Questa, a formal check. A bug counts as caught when a test fails.</p></li>
+      <li><h3>3. Sorts out the bugs that don't matter</h3><p>Some changes can never be seen at the outputs. BugSeed checks each missed bug with the open-source Yosys tools and leaves out the ones proved harmless, so your score isn't punished for them.</p></li>
+      <li><h3>4. Writes the missing test</h3><p>For each bug your tests missed, it writes a short input sequence that exposes it, checked in simulation, as a plain Verilog testbench and as a cocotb test. You read it, keep the check that matters, and rerun.</p></li>
+    </ul>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Bug it plants</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><td>comparison changed</td><td><code>==</code> → <code>!=</code>, <code>&lt;</code> → <code>&lt;=</code>, <code>&gt;=</code> → <code>&gt;</code></td></tr>
+          <tr><td>boolean or bitwise operator changed</td><td><code>&amp;&amp;</code> → <code>||</code>, <code>&amp;</code> → <code>|</code>, <code>&lt;&lt;</code> → <code>&gt;&gt;</code></td></tr>
+          <tr><td>arithmetic changed</td><td><code>+</code> → <code>-</code>, <code>cnt++</code> → <code>cnt--</code>, <code>+=</code> → <code>-=</code></td></tr>
+          <tr><td>constant off by one</td><td><code>4'd9</code> → <code>4'd8</code></td></tr>
+          <tr><td>condition forced</td><td><code>if (x)</code> always or never true</td></tr>
+          <tr><td>update forgotten</td><td><code>count &lt;= count + 1;</code> removed</td></tr>
+          <tr><td>wrong state or enum value</td><td><code>state_n = LOAD;</code> → <code>state_n = RUN;</code></td></tr>
+          <tr><td>signal stuck at 0</td><td><code>assign ready = ...;</code> → <code>0</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band on-ink" id="start">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>How do I try it?</h2>
+      <p class="lead">Five minutes on Linux, macOS or Windows (WSL). You need Python 3.11 or newer, Icarus Verilog and Yosys. On Windows the free OSS CAD Suite has both.</p>
+    </div>
+    <div class="grid case">
+      <div class="text">
+        <h3>Run the demo first</h3>
+        <p>A small two-file timer with a deliberately thin test, like many real ones. It scores 20.7%. Add the tests BugSeed writes and it reaches 100%.</p>
+        <p><a class="btn btn--small" href="downloads/bugseed-0.5.0-py3-none-any.whl" download>Download</a> <a href="bugseed-demo-report.html">See the report it makes</a></p>
+      </div>
+      <pre class="term" aria-label="Commands to install BugSeed and run the demo"><span class="p">$</span> pip install bugseed-0.5.0-py3-none-any.whl cocotb
+<span class="p">$</span> bugseed demo my-first-run
+<span class="p">$</span> cd my-first-run
+<span class="p">$</span> bugseed doctor
+<span class="p">$</span> bugseed run
+<span class="g">Overall testbench strength: 20.7%  (12/58 planted bugs caught)</span>
+Report: bugseed-report/bugseed.html
+Ready-made tests for the missed bugs: bugseed-report/tests</pre>
+    </div>
+    <div class="grid case">
+      <div class="text">
+        <h3>Then on your own design</h3>
+        <p><code>bugseed init</code> looks at your files and writes a starter <code>bugseed.toml</code> for cocotb, Icarus, Verilator, VCS, Xcelium, Questa, SymbiYosys or a plain <code>make</code>. Edit the test command if needed and run.</p>
+        <p><code>bugseed ci github</code> adds a job that grades every pull request on only the lines it changed.</p>
+      </div>
+      <pre class="term" aria-label="Commands to run BugSeed on your own design"><span class="p">$</span> bugseed init rtl/*.sv --tb-dir tb
+<span class="p">$</span> bugseed run -j 4
+<span class="p">$</span> bugseed run --diff origin/main   <span class="p"># only lines a PR changed</span>
+<span class="p">$</span> bugseed list rtl/fsm.sv          <span class="p"># preview the bugs</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>Can my college or lab use it?</h2>
+      <p class="lead">Yes, free. That is who the free licence is for.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>Course assignments</h3><p>Grade student testbenches by how many planted bugs they catch, not only whether they pass. Every student gets the same bugs, and each one gets back the tests they missed.</p></li>
+      <li><h3>Research</h3><p>Measure testbenches, AI-generated tests or assertions with a repeatable bug set. You may publish the results; please name the tool and version.</p></li>
+      <li><h3>Student projects and tape-out clubs</h3><p>Run it on your RISC-V core, your FPGA project or your shuttle tape-out before the deadline. A missed bug in simulation costs minutes. On silicon it costs the chip.</p></li>
+      <li><h3>Help setting it up</h3><p>If your lab wants to try it on a real design, <a href="mailto:hello.neesil@gmail.com?subject=BugSeed%20for%20our%20lab">write to us</a>. We'll help you get the first run working, free.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container grid">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="list">
+      <details><summary>Is it really free?</summary><p>Yes, for study, teaching, non-commercial research, personal and open-source projects, and for a 60-day evaluation inside a company. Commercial use after that needs a licence from us, free on request during early access. <a href="downloads/LICENSE.txt">Read the licence</a>.</p></details>
+      <details><summary>Does my code leave my computer?</summary><p>No. BugSeed runs locally and sends nothing anywhere. There is no account and no telemetry.</p></details>
+      <details><summary>Which languages and tools?</summary><p>Verilog-2005 and synthesizable SystemVerilog (always_ff, always_comb, enums and packages, ++ and +=). Tests can be anything you start from a shell. Yosys is optional: without it you get the score, with it you also get the written tests and the harmless-bug check.</p></details>
+      <details><summary>What doesn't it do yet?</summary><p>Bugs that need a very long, very specific input sequence may come back as "unknown" rather than with a written test. Designs with two or more clocks get the score but no written tests. VHDL is not supported.</p></details>
+      <details><summary>Is it open source?</summary><p>No. It is free to download and use under the licence above, but it is not open source, and you may not redistribute it. Please link people to this page instead.</p></details>
+      <details><summary>I found a problem, or want a feature.</summary><p>Please email <a href="mailto:hello.neesil@gmail.com?subject=BugSeed%20feedback">hello.neesil@gmail.com</a> with the BugSeed version (<code>bugseed --version</code>) and what you ran. Early users shape what gets built next.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer class="mast">
+  <div class="container">
+    <p class="word-mark" aria-hidden="true">Neesil</p>
+    <div class="foot">
+      <span>© 2026 Neesil, Telangana, India. Udyam-registered MSME (UDYAM-TS-20-0225825).</span>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="work.html">Case studies</a></li>
+        <li><a href="report.html">Sample report</a></li>
+        <li><a href="start.html">Start a project</a></li>
+        <li><a href="bugseed.html">BugSeed (free tool)</a></li>
+        <li><a href="https://github.com/mahakos/verikosh">GitHub</a></li>
+        <li><a href="mailto:hello.neesil@gmail.com">hello.neesil@gmail.com</a></li>
+      </ul>
+    </div>
+    <p class="fine">Site text and design © 2026 Neesil, all rights reserved. Code in the verikosh repository is open source under the Apache License 2.0.</p>
+  </div>
+</footer>
+</body>
+</html>
