@@ -128,6 +128,7 @@ section.band, section.band + section { padding-top: var(--section-gap-s); }
 /* proof: the results board on an ink band */
 .band { background: var(--color-ink); color: var(--color-on-ink); }
 .band .lead { color: var(--color-on-ink-muted); }
+.band code { background: var(--color-ink-rule); color: var(--color-on-ink); }
 .board-wrap { overflow-x: auto; }
 .board { width: 100%; min-width: 720px; border-collapse: collapse; }
 .board th { text-align: left; color: var(--color-on-ink-muted); padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-bar) solid var(--color-on-ink); }
