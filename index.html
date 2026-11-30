@@ -14,12 +14,12 @@
 <meta property="og:url" content="https://mahakos.github.io/mahakosh.github.io/">
 <meta property="og:image" content="https://mahakos.github.io/mahakosh.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#13161d">
+<meta name="theme-color" content="#161c3d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&family=Noto+Sans+Telugu:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Chivo+Mono:wght@400;500;800&family=Figtree:ital,wght@0,400..800;1,400&family=Noto+Sans+Telugu:wght@700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://mahakos.github.io/mahakosh.github.io/#neesil","name":"Neesil","url":"https://mahakos.github.io/mahakosh.github.io/","logo":"https://mahakos.github.io/mahakosh.github.io/assets/favicon.svg","image":"https://mahakos.github.io/mahakosh.github.io/assets/og.png","email":"hello.neesil@gmail.com","description":"Founder-led chip design verification services: UVM and cocotb testbenches, functional coverage closure, SystemVerilog assertions, formal verification and bug triage for ASIC and FPGA teams.","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressRegion":"Telangana","addressCountry":"IN"},"founder":{"@type":"Person","name":"Maneesh Jonnala","jobTitle":"Founder and verification engineer"},"knowsAbout":["Design verification","UVM","cocotb","SystemVerilog assertions","Formal verification","Functional coverage","AMBA APB","AXI4-Lite","SPI","UART"],"sameAs":["https://github.com/mahakos/verikosh"]}
@@ -56,8 +56,17 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero on-ink" id="top">
   <div class="container">
+    <div class="grid ledge">
+      <a class="pill" href="bugseed.html"><b>New</b> BugSeed is free for students and labs</a>
+      <h1>We find the bug <span class="hl">before your silicon does.</span></h1>
+      <p class="lead">Founder-led chip verification for small chip and FPGA teams.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="start.html#brief">Book a free health check</a>
+        <a class="btn" href="report.html">See a sample report</a>
+      </div>
+    </div>
     <figure class="scope" aria-label="Waveform from our APB3 testbench, where the scoreboard catches a byte-strobe bug">
       <div class="scope-head"><span><b>apb_regfile</b>, seed 1234</span><span>t = 1470 ns</span></div>
       <div class="scope-body"><svg id="wave" viewBox="0 0 1300 206" role="img" aria-hidden="true"></svg></div>
@@ -67,15 +76,6 @@
       </div>
     </figure>
     <p class="scope-cap">A real failure from the first version of our open APB3 testbench, after we broke one byte-strobe line in the RTL on purpose. <a href="report.html#mutations">How we test our own tests</a>.</p>
-
-    <div class="grid ledge">
-      <h1>We find the bug before your silicon does.</h1>
-      <p class="lead">Founder-led chip verification for small chip and FPGA teams.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="start.html#brief">Book a free health check</a>
-        <a class="btn" href="report.html">See a sample report</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -325,5 +325,6 @@ document.getElementById('copy').addEventListener('click',function(){
   try{navigator.clipboard.writeText(t).then(function(){out.textContent='Copied. We read every email.'},sel)}catch(e){sel()}
 });
 </script>
+<script src="assets/fx.js" defer></script>
 </body>
 </html>

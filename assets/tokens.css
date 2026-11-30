@@ -9,12 +9,13 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(95.5% 0.006 250); --color-paper-2: oklch(91% 0.009 250); --color-paper-3: oklch(99.5% 0.005 250);
-  --color-ink: oklch(16% 0.014 262); --color-ink-2: oklch(29% 0.014 262); --color-muted: oklch(47% 0.016 260);
-  --color-rule: oklch(80% 0.011 250); --color-ink-rule: oklch(34% 0.014 262);
+  --color-paper: oklch(97.4% 0.008 275); --color-paper-2: oklch(94% 0.016 275); --color-paper-3: oklch(99.6% 0.004 275);
+  --color-ink: oklch(26% 0.045 268); --color-ink-2: oklch(40% 0.035 268); --color-muted: oklch(52% 0.03 268);
+  --color-rule: oklch(90% 0.016 275); --color-line: oklch(87% 0.022 275); --color-ink-rule: oklch(100% 0 0 / 0.12);
+  --color-night: oklch(21% 0.055 272); --color-night-2: oklch(27% 0.08 278); --color-violet: oklch(56% 0.21 293); --color-mint: oklch(82% 0.12 172); --color-glow: oklch(62% 0.2 266);
   --color-accent: oklch(51% 0.22 264); --color-accent-2: oklch(81% 0.16 82); --color-accent-ink: oklch(99.5% 0.003 250); --color-focus: oklch(51% 0.22 264);
-  --font-display: "Chivo Mono", ui-monospace, monospace; --font-body: var(--font-display); --font-outlier: var(--font-body);
-  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
-  --shadow-card: 0 24px 40px -24px oklch(8% 0.01 260 / 0.6);
-  --tracking-display: -0.03em; --display-weight: 800;
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; --font-mono: "Chivo Mono", ui-monospace, monospace; --font-outlier: var(--font-mono);
+  --radius-card: 20px; --radius-sm: 12px; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 1px;
+  --shadow-card: 0 1px 2px oklch(30% 0.06 270 / 0.06), 0 18px 40px -22px oklch(30% 0.1 270 / 0.28); --shadow-lift: 0 2px 4px oklch(30% 0.06 270 / 0.06), 0 28px 60px -24px oklch(40% 0.16 270 / 0.38);
+  --tracking-display: -0.025em; --display-weight: 750;
 }
