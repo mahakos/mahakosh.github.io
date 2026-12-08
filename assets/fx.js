@@ -251,13 +251,13 @@
   $$('#copy').forEach(function (b) { b.addEventListener('click', function () { setTimeout(function () { var o = document.getElementById('copied'); if (o && o.textContent) window.neesilToast(o.textContent); }, 120); }); });
 
   // one BugSeed popup per visitor, not on the BugSeed pages, and only after they have looked around a little
-  var KEY = 'neesil-popup-bugseed-v1', page = location.pathname.split('/').pop();
+  var KEY = 'neesil-popup-bugseed-v2', page = location.pathname.split('/').pop();
   if (!/bugseed/.test(page) && !store(KEY) && !document.querySelector('.lost')) {
     var shown = false;
     function show() {
       if (shown) return; shown = true; window.removeEventListener('scroll', check);
       var t = toast('<span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4.5"/></svg></span>' +
-        '<b>New: BugSeed is free</b><p>Plant realistic bugs in your Verilog and see which ones your tests miss. Free for students, colleges and labs.</p>' +
+        '<b>New: BugSeed 0.9 reads VHDL</b><p>Plant realistic bugs in your VHDL or Verilog and see which ones your tests miss. Runs offline. Free for labs.</p>' +
         '<a class="go" href="bugseed.html">Try it free →</a><button class="x" type="button" aria-label="Close">×</button>');
       store(KEY, '1');
       t.el.querySelector('.go').addEventListener('click', function () { store(KEY, '1'); });

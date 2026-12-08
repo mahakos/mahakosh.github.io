@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BugSeed: free testbench strength checker for Verilog and SystemVerilog · Neesil</title>
-<meta name="description" content="BugSeed plants realistic bugs in your Verilog or SystemVerilog RTL, reruns your tests, scores your testbench and writes the test that catches each missed bug. Free for students, universities and research labs.">
+<meta name="description" content="BugSeed plants realistic bugs in your VHDL, Verilog or SystemVerilog RTL, reruns your tests, scores your testbench and writes the test that catches each missed bug. Runs fully offline. Free for research labs, government design labs, universities and personal use.">
 <link rel="canonical" href="https://mahakos.github.io/mahakosh.github.io/bugseed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Neesil">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Chivo+Mono:wght@400;500;800&family=Figtree:ital,wght@0,400..800;1,400&family=Noto+Sans+Telugu:wght@700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.7.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.7.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in Verilog and SystemVerilog RTL, writes a test for each missed bug, and grades a whole class of student testbenches against the same bugs.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for academic, research, personal and open-source use"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.9.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.9.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in VHDL, Verilog and SystemVerilog RTL and writes a test for each missed bug. Runs offline with no network access.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for research, academic, personal and open-source use; free evaluation licence for government and company labs on written request"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
 </script>
 </head>
 <body>
@@ -60,14 +60,14 @@
     <p class="crumbs"><a href="./">Neesil</a> / BugSeed</p>
     <div class="grid">
       <h1>Your tests pass. Would they catch a bug?</h1>
-      <p class="lead">BugSeed plants small, realistic bugs in your Verilog or SystemVerilog, one at a time, and reruns your own tests on each. You get a testbench strength score, the exact bugs your tests missed, and a ready-to-run test that catches each one. Free for students, universities, research labs and open-source projects.</p>
-      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.7.0-py3-none-any.whl" download>Download BugSeed 0.7</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
+      <p class="lead">BugSeed plants small, realistic bugs in your VHDL, Verilog or SystemVerilog, one at a time, and reruns your own tests on each. You get a testbench strength score, the exact bugs your tests missed, and a ready-to-run test that catches each one. It runs entirely on your machine, with no network access. Free for research and government design labs, universities and open-source projects.</p>
+      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.9.0-try-it.zip" download>Download BugSeed 0.9</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
     </div>
     <div class="strip cs-list" aria-label="BugSeed at a glance">
       <div><b>21% → 100%</b><span>strength of the demo testbench (20.7% exactly), before and after adding the tests BugSeed wrote</span></div>
       <div><b>8 of 10</b><span>planted bugs caught by our own timer testbench at 100% coverage. Both holes are fixed now</span></div>
-      <div><b>Any</b><span>simulator you can run from a shell: Icarus, Verilator, VCS, Xcelium, Questa</span></div>
-      <div><b>₹0</b><span>for academic, research, personal and open-source use</span></div>
+      <div><b>VHDL too</b><span>and Verilog and SystemVerilog, with any simulator you run from a shell: GHDL, Questa, VCS, Xcelium, Riviera-PRO, xsim, Verilator, Icarus</span></div>
+      <div><b>Offline</b><span>no network, no account, no telemetry. Your RTL never leaves your machine</span></div>
     </div>
   </div>
 </section>
@@ -96,7 +96,7 @@
       <li><h3>1. Plants one bug at a time</h3><p>A flipped comparison, AND that became OR, an off-by-one constant, a forgotten register update, a condition stuck true, a wrong state in an FSM. The kind of slip a designer really makes, each in its own copy of the design.</p></li>
       <li><h3>2. Runs your own tests</h3><p>Whatever command you already use: <code>make</code> with cocotb, a Verilator or Icarus testbench, a UVM run on VCS, Xcelium or Questa, a formal check. A bug counts as caught when a test fails.</p></li>
       <li><h3>3. Sorts out the bugs that don't matter</h3><p>Some changes can never be seen at the outputs. BugSeed checks each missed bug with the open-source Yosys tools and leaves out the ones proved harmless, so your score isn't punished for them.</p></li>
-      <li><h3>4. Writes the missing test</h3><p>For each bug your tests missed, it writes a short input sequence that exposes it, checked in simulation, as a plain Verilog testbench and as a cocotb test. You read it, keep the check that matters, and rerun. When one test catches several missed bugs, BugSeed keeps the smallest set that still catches them all, so you add a handful of tests, not dozens.</p></li>
+      <li><h3>4. Writes the missing test</h3><p>For each bug your tests missed, it writes a short input sequence that exposes it, checked in simulation, as a plain Verilog testbench and as a cocotb test, or for VHDL designs as a self-checking VHDL testbench replayed in GHDL on your real files. You read it, keep the check that matters, and rerun. When one test catches several missed bugs, BugSeed keeps the smallest set that still catches them all, so you add a handful of tests, not dozens.</p></li>
     </ul>
     <div class="tbl">
       <table>
@@ -110,6 +110,7 @@
           <tr><td>update forgotten</td><td><code>count &lt;= count + 1;</code> removed</td></tr>
           <tr><td>wrong state or enum value</td><td><code>state_n = LOAD;</code> → <code>state_n = RUN;</code></td></tr>
           <tr><td>signal stuck at 0</td><td><code>assign ready = ...;</code> → <code>0</code></td></tr>
+          <tr><td>VHDL slips</td><td><code>=</code> → <code>/=</code>, <code>'0'</code> → <code>'1'</code> reset value, <code>x"A5"</code> → <code>x"A4"</code>, <code>state &lt;= ARMED</code> → <code>WARNED</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -120,30 +121,31 @@
   <div class="container">
     <div class="grid split-head">
       <h2>How do I try it?</h2>
-      <p class="lead">Five minutes on Linux, macOS or Windows (WSL). You need Python 3.11 or newer, Icarus Verilog and Yosys. On Windows the free OSS CAD Suite has both.</p>
+      <p class="lead">Five minutes on Linux, macOS or Windows (WSL). You need Python 3.10 or newer, Icarus Verilog and Yosys (GHDL too for VHDL). On Ubuntu or WSL, the install script in the download sets all of it up in one step.</p>
     </div>
     <div class="grid case">
       <div class="text">
-        <h3>Run the demo first</h3>
-        <p>A small two-file timer with a deliberately thin test, like many real ones. It scores 20.7%. Add the tests BugSeed writes and it reaches 100%.</p>
-        <p><a class="btn btn--small" href="downloads/bugseed-0.7.0-py3-none-any.whl" download>Download</a> <a href="bugseed-demo-report.html">See the report it makes</a></p>
+        <h3>Install, then run on a small example</h3>
+        <p>The download is one zip: the installer, a one-step install script for Ubuntu and WSL, and a tiny counter with a thin testbench in <code>rtl/</code> and <code>tb/</code> folders. No settings file needed: <code>bugseed run</code> finds the folders, the testbench top and the design files it uses.</p>
+        <p><a class="btn btn--small" href="downloads/bugseed-0.9.0-try-it.zip" download>Download the zip</a> <a href="downloads/bugseed-0.9.0-py3-none-any.whl" download>installer only</a> · <a href="downloads/SHA256SUMS.txt">SHA-256</a></p>
       </div>
-      <pre class="term" aria-label="Commands to install BugSeed and run the demo"><span class="p">$</span> pip install bugseed-0.7.0-py3-none-any.whl cocotb
-<span class="p">$</span> bugseed demo my-first-run
-<span class="p">$</span> cd my-first-run
-<span class="p">$</span> bugseed doctor
+      <pre class="term" aria-label="Commands to install BugSeed and run it on the example"><span class="p">$</span> unzip bugseed-0.9.0-try-it.zip &amp;&amp; cd BugSeed
+<span class="p">$</span> bash install_bugseed.sh
+<span class="p">$</span> source ~/.bashrc
+<span class="p">$</span> cd my_design
 <span class="p">$</span> bugseed run
-<span class="g">Overall testbench strength: 20.7%  (12/58 planted bugs caught)</span>
 Report: bugseed-report/bugseed.html
 Ready-made tests for the missed bugs: bugseed-report/tests</pre>
     </div>
     <div class="grid case">
       <div class="text">
         <h3>Then on your own design</h3>
-        <p><code>bugseed init</code> looks at your files and writes a starter <code>bugseed.toml</code> for cocotb, Icarus, Verilator, VCS, Xcelium, Questa, SymbiYosys or a plain <code>make</code>. Edit the test command if needed and run.</p>
-        <p><code>bugseed ci github</code> adds a job that grades every pull request on only the lines it changed.</p>
+        <p>For a plain Verilog testbench, put the design in <code>rtl/</code> and the testbench in <code>tb/</code> and type <code>bugseed run</code>. For other flows, <code>bugseed init</code> writes a starter <code>bugseed.toml</code> for GHDL, Questa, VCS, Xcelium, Verilator, Icarus, cocotb, SymbiYosys or a plain <code>make</code>. Check the test command and run.</p>
+        <p>A testbench that never ends is stopped after 10 minutes with a hint to add <code>$finish</code>, and one with no checks gets a warning before the run. <code>bugseed ci github</code> adds a job that grades every pull request on only the lines it changed.</p>
       </div>
-      <pre class="term" aria-label="Commands to run BugSeed on your own design"><span class="p">$</span> bugseed init rtl/*.sv --tb-dir tb
+      <pre class="term" aria-label="Commands to run BugSeed on your own design"><span class="p">$</span> bugseed run                       <span class="p"># rtl/ + tb/, no settings</span>
+<span class="p">$</span> bugseed init rtl/*.vhd --flow ghdl --tb-dir tb
+<span class="p">$</span> bugseed init rtl/*.sv --flow questa --tb-dir tb
 <span class="p">$</span> bugseed run -j 4
 <span class="p">$</span> bugseed run --diff origin/main   <span class="p"># only lines a PR changed</span>
 <span class="p">$</span> bugseed list rtl/fsm.sv          <span class="p"># preview the bugs</span></pre>
@@ -154,24 +156,57 @@ Ready-made tests for the missed bugs: bugseed-report/tests</pre>
 <section id="labs">
   <div class="container">
     <div class="grid split-head">
-      <h2>Can my college or lab use it?</h2>
-      <p class="lead">Yes, free. That is who the free licence is for.</p>
+      <h2>Can a government design lab use it?</h2>
+      <p class="lead">Yes. BugSeed was built to pass a lab's IT and security review, and the licence goes to the lab, free, on a written request.</p>
     </div>
     <ul class="rows">
-      <li><h3>Grade a whole class of testbenches</h3><p>New in 0.7: put each student's testbench in its own folder and run <code>bugseed grade</code>. Every testbench faces the same planted bugs and gets a score, a gradebook CSV and a page showing who caught what. A testbench that fails on the correct design is flagged instead of "catching" everything. The bugs nobody caught come with a test that catches them, for the next lecture.</p></li>
-      <li><h3>Research you can repeat</h3><p>Grade AI-generated testbenches or a benchmark's tests the same way. Each run saves its bug set with a short id, so another lab, or next year's paper, can grade against exactly the same bugs. Named assertions are ranked too: which property caught which bug. You may publish the results; <code>bugseed cite</code> prints a citation.</p></li>
-      <li><h3>Student projects and tape-out clubs</h3><p>Run it on your RISC-V core, your FPGA project or your shuttle tape-out before the deadline. A missed bug in simulation costs minutes. On silicon it costs the chip.</p></li>
-      <li><h3>Help setting it up</h3><p>If your lab wants to try it on a real design or a real course, <a href="mailto:hello.neesil@gmail.com?subject=BugSeed%20for%20our%20lab">write to us</a>. We'll help you get the first run working, free.</p></li>
+      <li><h3>Works on an air-gapped machine</h3><p>One installer file, no other downloads: <code>pip install --no-index</code>. BugSeed uses only Python's standard library, opens no network connections, has no licence server and sends nothing anywhere. It works on temporary copies, so your design files are never changed. Check the files against the <a href="downloads/SHA256SUMS.txt">SHA-256 sums</a>, and unzip the installer to read every line before you install it.</p></li>
+      <li><h3>VHDL, Verilog and SystemVerilog</h3><p>Many defence and space FPGA designs are VHDL, so BugSeed plants bugs shaped like real VHDL slips and writes each missed-bug test as a self-checking VHDL testbench, replayed in GHDL on your own files before it is reported. VHDL-2008 and VHDL-93 both work. Your tests run on the simulator you already use: Questa, VCS, Xcelium, Riviera-PRO, Vivado xsim, GHDL, Verilator or Icarus.</p></li>
+      <li><h3>A licence to the lab, not to a person</h3><p>Any team can evaluate it for 60 days. For longer use, the lab or group writes to us on its letterhead and we reply with a free evaluation licence letter in the lab's name, for a fixed period, with no obligation to buy anything. We never name a lab publicly without written permission.</p></li>
+      <li><h3>Help with the first run</h3><p><a href="mailto:hello.neesil@gmail.com?subject=BugSeed%20for%20our%20lab">Write to us</a> for the lab starter pack: install steps, a security note for your IT team, a request letter template and a one-page summary to forward inside the lab. We'll help you get the first block running, free. Please don't send design files.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="band on-ink" id="grade">
+<section class="band on-ink" id="vhdl">
+  <div class="container">
+    <div class="grid case">
+      <div class="text">
+        <h3>Try the VHDL demo</h3>
+        <p>A watchdog timer, a package and an entity, with a thin GHDL testbench. It catches 19.0% of the planted bugs. BugSeed writes 46 VHDL tests for the missed bugs and picks the smallest set, 6 tests, that catches them all: with them the score reaches 98.3%. The one bug left, a reset branch that forgets to clear the state, only shows if reset returns mid-run, so it stays honestly "unknown" rather than being counted as caught.</p>
+        <p><a href="bugseed-vhdl-demo.html">See the report it makes</a></p>
+      </div>
+      <pre class="term" aria-label="Commands to run the VHDL demo"><span class="p">$</span> bugseed demo --vhdl wdt-demo
+<span class="p">$</span> cd wdt-demo
+<span class="p">$</span> bugseed run
+<span class="g">Overall testbench strength: 19.0%  (11/58 planted bugs caught)</span>
+Ready-made tests for the missed bugs: bugseed-report/tests
+<span class="p"># add the 6 it picks, run again:</span>
+<span class="g">Overall testbench strength: 98.3%</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>What about universities and research?</h2>
+      <p class="lead">Free for teaching and non-commercial research, no request needed.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>Grade many testbenches against the same bugs</h3><p>Put each testbench in its own folder and run <code>bugseed grade</code>. Every testbench faces the same planted bugs and gets a score, a CSV and a page showing who caught what. A testbench that fails on the correct design is flagged instead of "catching" everything.</p></li>
+      <li><h3>Research you can repeat</h3><p>Grade AI-generated testbenches or a benchmark's tests the same way. Each run saves its bug set with a short id, so another group can grade against exactly the same bugs. Named assertions are ranked too: which property caught which bug. You may publish the results; <code>bugseed cite</code> prints a citation.</p></li>
+      <li><h3>Tape-out projects</h3><p>Run it on your RISC-V core, FPGA project or shuttle tape-out before the deadline. A missed bug in simulation costs minutes. On silicon it costs the chip.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="grade">
   <div class="container">
     <div class="grid case">
       <div class="text">
         <h3>Try the grading demo</h3>
-        <p>A FIFO and six student testbenches. Scores come out at 100%, 88%, 70%, 36% and 0%, and one testbench fails on the correct design. The 88% one looks thorough, with a reference model and a check every cycle, but it compared with <code>==</code>, so an unknown X value passed silently, and its reset never fired. That is the kind of lesson a pass/fail autograder can't teach.</p>
+        <p>A FIFO and six example testbenches. Scores come out at 100%, 88%, 70%, 36% and 0%, and one testbench fails on the correct design. The 88% one looks thorough, with a reference model and a check every cycle, but it compared with <code>==</code>, so an unknown X value passed silently, and its reset never fired. A pass/fail check would never show that.</p>
         <p><a href="bugseed-grade-demo.html">See the grades it makes</a></p>
       </div>
       <pre class="term" aria-label="Commands to run the grading demo"><span class="p">$</span> bugseed demo --grade class-demo
@@ -192,12 +227,12 @@ Ready-made tests for the missed bugs: bugseed-report/tests</pre>
   <div class="container grid">
     <div class="head"><h2>Questions</h2></div>
     <div class="list">
-      <details><summary>Is it really free?</summary><p>Yes, for study, teaching, non-commercial research, personal and open-source projects, and for a 60-day evaluation inside a company. Commercial use after that needs a licence from us, free on request during early access. <a href="downloads/LICENSE.txt">Read the licence</a>.</p></details>
-      <details><summary>Does my code leave my computer?</summary><p>No. BugSeed runs locally and sends nothing anywhere. There is no account and no telemetry.</p></details>
-      <details><summary>Which languages and tools?</summary><p>Verilog-2005 and synthesizable SystemVerilog (always_ff, always_comb, enums and packages, ++ and +=). Tests can be anything you start from a shell. Yosys is optional: without it you get the score, with it you also get the written tests and the harmless-bug check.</p></details>
-      <details><summary>Does it work on Windows?</summary><p>Yes. The easiest way is WSL (run <code>wsl --install</code> once, then follow the Linux steps inside Ubuntu). It also runs natively with the free OSS CAD Suite for Icarus and Yosys; <code>bugseed doctor</code> prints the install steps for your system.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes, for study, teaching, non-commercial research, personal and open-source projects, and for a 60-day evaluation inside a company or government lab. After that, an organisation needs a licence from us, free on written request during early access. <a href="downloads/LICENSE.txt">Read the licence</a>.</p></details>
+      <details><summary>Does my code leave my computer?</summary><p>No. BugSeed runs locally and sends nothing anywhere. It has no networking code, no account, no licence server and no telemetry, and it works on an air-gapped machine.</p></details>
+      <details><summary>Which languages and tools?</summary><p>VHDL (2008 and 93, including <code>std_logic_arith</code> designs), Verilog-2005 and synthesizable SystemVerilog (always_ff, always_comb, enums and packages, ++ and +=). Tests can be anything you start from a shell. Yosys is optional: without it you get the score, with it you also get the written tests and the harmless-bug check. For VHDL that step also uses GHDL.</p></details>
+      <details><summary>Does it work on Windows?</summary><p>Yes. The easiest way is WSL (run <code>wsl --install</code> once, then run <code>bash install_bugseed.sh</code> inside Ubuntu). It also runs natively with the free OSS CAD Suite for Icarus and Yosys; <code>bugseed doctor</code> prints the install steps for your system.</p></details>
       <details><summary>Can it grade assertions?</summary><p>Yes. Use your formal run (SymbiYosys or yosys-smtbmc) or a simulator that checks SVA as the test. The report ranks each named assertion by the planted bugs it caught, and lists the bugs no assertion caught.</p></details>
-      <details><summary>What doesn't it do yet?</summary><p>Bugs that need a very long, very specific input sequence may come back as "unknown" rather than with a written test. Designs with two or more clocks get the score but no written tests. VHDL is not supported.</p></details>
+      <details><summary>What doesn't it do yet?</summary><p>Bugs that need a very long, very specific input sequence may come back as "unknown" rather than with a written test. Designs with two or more clocks get the score but no written tests. For VHDL, the written tests need synthesisable code that GHDL can read, and a block that mixes VHDL and Verilog gets the score but no written tests.</p></details>
       <details><summary>Is it open source?</summary><p>No. It is free to download and use under the licence above, but it is not open source, and you may not redistribute it. Please link people to this page instead.</p></details>
       <details><summary>I found a problem, or want a feature.</summary><p>Please email <a href="mailto:hello.neesil@gmail.com?subject=BugSeed%20feedback">hello.neesil@gmail.com</a> with the BugSeed version (<code>bugseed --version</code>) and what you ran. Early users shape what gets built next.</p></details>
     </div>
