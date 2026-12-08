@@ -1,0 +1,3 @@
+a52ada12964193686213e2a4d2e6f07eaf3e9cda2ca4cb49ecba7cd6148fc52c  bugseed-0.9.0-py3-none-any.whl
+7bcec46d09b9af3c810fd8afaa1d593aea21790897f9d5e1078f043ff8281ed2  install_bugseed.sh
+12cd712dedcb72b7492a9018d00dcd977fe973362279a9389c02477eb3f095db  bugseed-0.9.0-try-it.zip
