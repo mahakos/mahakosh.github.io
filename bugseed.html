@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Chivo+Mono:wght@400;500;800&family=Figtree:ital,wght@0,400..800;1,400&family=Noto+Sans+Telugu:wght@700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.9.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.9.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in VHDL, Verilog and SystemVerilog RTL and writes a test for each missed bug. Runs offline with no network access.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for research, academic, personal and open-source use; free evaluation licence for government and company labs on written request"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.10.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.10.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in VHDL, Verilog and SystemVerilog RTL and writes a test for each missed bug. Runs offline with no network access.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for research, academic, personal and open-source use; free evaluation licence for government and company labs on written request"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
 </script>
 </head>
 <body>
@@ -61,7 +61,7 @@
     <div class="grid">
       <h1>Your tests pass. Would they catch a bug?</h1>
       <p class="lead">BugSeed plants small, realistic bugs in your VHDL, Verilog or SystemVerilog, one at a time, and reruns your own tests on each. You get a testbench strength score, the exact bugs your tests missed, and a ready-to-run test that catches each one. It runs entirely on your machine, with no network access. Free for research and government design labs, universities and open-source projects.</p>
-      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.9.0-try-it.zip" download>Download BugSeed 0.9</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
+      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.10.0-try-it.zip" download>Download BugSeed 0.10</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
     </div>
     <div class="strip cs-list" aria-label="BugSeed at a glance">
       <div><b>21% → 100%</b><span>strength of the demo testbench (20.7% exactly), before and after adding the tests BugSeed wrote</span></div>
@@ -127,9 +127,9 @@
       <div class="text">
         <h3>Install, then run on a small example</h3>
         <p>The download is one zip: the installer, a one-step install script for Ubuntu and WSL, and a tiny counter with a thin testbench in <code>rtl/</code> and <code>tb/</code> folders. No settings file needed: <code>bugseed run</code> finds the folders, the testbench top and the design files it uses.</p>
-        <p><a class="btn btn--small" href="downloads/bugseed-0.9.0-try-it.zip" download>Download the zip</a> <a href="downloads/bugseed-0.9.0-py3-none-any.whl" download>installer only</a> · <a href="downloads/SHA256SUMS.txt">SHA-256</a></p>
+        <p><a class="btn btn--small" href="downloads/bugseed-0.10.0-try-it.zip" download>Download the zip</a> <a href="downloads/bugseed-0.10.0-py3-none-any.whl" download>installer only</a> · <a href="downloads/SHA256SUMS.txt">SHA-256</a></p>
       </div>
-      <pre class="term" aria-label="Commands to install BugSeed and run it on the example"><span class="p">$</span> unzip bugseed-0.9.0-try-it.zip &amp;&amp; cd BugSeed
+      <pre class="term" aria-label="Commands to install BugSeed and run it on the example"><span class="p">$</span> unzip bugseed-0.10.0-try-it.zip &amp;&amp; cd BugSeed
 <span class="p">$</span> bash install_bugseed.sh
 <span class="p">$</span> source ~/.bashrc
 <span class="p">$</span> cd my_design
@@ -206,19 +206,19 @@ Ready-made tests for the missed bugs: bugseed-report/tests
     <div class="grid case">
       <div class="text">
         <h3>Try the grading demo</h3>
-        <p>A FIFO and six example testbenches. Scores come out at 100%, 88%, 70%, 36% and 0%, and one testbench fails on the correct design. The 88% one looks thorough, with a reference model and a check every cycle, but it compared with <code>==</code>, so an unknown X value passed silently, and its reset never fired. A pass/fail check would never show that.</p>
+        <p>A FIFO and six example testbenches. Scores come out at 100%, 88%, 70%, 36% and 0%, and one testbench fails on the correct design. The 88% one looks thorough, with a reference model and a check every cycle, but it compared with <code>==</code>, so an unknown X value passed silently, and its reset never fired. A pass/fail check would never show that. Since 0.10 the grades say so: each testbench is also run with every output forced to X and with every output wrong, and gets a hint such as "X passes silently" or "checks nothing", plus a feedback sheet with its weakest bug kinds and the bugs classmates caught.</p>
         <p><a href="bugseed-grade-demo.html">See the grades it makes</a></p>
       </div>
       <pre class="term" aria-label="Commands to run the grading demo"><span class="p">$</span> bugseed demo --grade class-demo
 <span class="p">$</span> cd class-demo
 <span class="p">$</span> bugseed grade
     1. farah_strict           100.0%  (50/50)
-    2. chitra_scoreboard       88.0%  (44/50)
-    3. bala_fill               70.0%  (35/50)
-    4. alice_smoke             36.0%  (18/50)
-    5. esha_no_checks           0.0%  (0/50)
+    2. chitra_scoreboard       88.0%  (44/50)  [x_passes]
+    3. bala_fill               70.0%  (35/50)  [x_passes]
+    4. alice_smoke             36.0%  (18/50)  [x_passes]
+    5. esha_no_checks           0.0%  (0/50)  [checks_nothing]
     6. dev_wrong_reset        fails on the correct design
-<span class="g">Grades: grade-report/grade.html (also grade.csv)</span></pre>
+<span class="g">Grades: grade-report/grade.html (also grade.csv, feedback/)</span></pre>
     </div>
   </div>
 </section>
