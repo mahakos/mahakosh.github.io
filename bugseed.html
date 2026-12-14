@@ -175,7 +175,7 @@ Ready-made tests for the missed bugs: bugseed-report/tests</pre>
       <p class="lead">Ask for the lab starter pack, an evaluation licence letter for your lab, or help with the first run. It's free, and the download above never needs this form.</p>
       <p>Your details go only to Neesil, to answer you. Please don't send RTL or design details here.</p>
     </div>
-    <form class="brief" id="seed-form" novalidate data-endpoint="">
+    <form class="brief" id="seed-form" novalidate data-endpoint="https://formsubmit.co/ajax/hello.neesil@gmail.com">
       <div class="fields">
         <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" autocomplete="name" required maxlength="120"></div>
         <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
@@ -184,7 +184,8 @@ Ready-made tests for the missed bugs: bugseed-report/tests</pre>
         <div class="field"><label for="s-wants">You'd like</label><select id="s-wants" name="wants"><option>Lab starter pack</option><option>Evaluation licence letter for our lab</option><option>Help with the first run</option><option>News of new versions</option><option>Something else</option></select></div>
         <div class="field wide"><label for="s-sim">Simulator you use</label><select id="s-sim" name="sim"><option>Not sure yet</option><option>Questa or ModelSim</option><option>Synopsys VCS</option><option>Cadence Xcelium</option><option>Vivado xsim</option><option>GHDL</option><option>Verilator or Icarus</option><option>Other</option></select></div>
         <div class="field wide"><label for="s-msg">Anything else</label><textarea id="s-msg" name="message" maxlength="2000" placeholder="Language (VHDL, Verilog, SystemVerilog), rough block size, what you'd like to try first"></textarea></div>
-        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="_subject" value="BugSeed request from the website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
       </div>
       <div class="send">
         <button class="btn btn--primary" type="submit">Send</button>
@@ -299,24 +300,25 @@ Ready-made tests for the missed bugs: bugseed-report/tests
       if (!/@/.test(email)) f.email.setAttribute('aria-invalid', 'true');
       return;
     }
-    if (f.website.value) return;
-    var d = new URLSearchParams(new FormData(f)); d.append('page', 'bugseed.html');
-    var url = f.getAttribute('data-endpoint');
-    if (!url) {
+    if (f._honey.value) return;
+    var d = new FormData(f); d.append('page', 'bugseed.html'); d.append('_replyto', email);
+    var mail = function () {
       var body = ['Name: ' + name, 'Email: ' + email, 'Organisation: ' + d.get('org'), 'I am: ' + d.get('who'),
                   'I would like: ' + d.get('wants'), 'Simulator: ' + d.get('sim'), '', d.get('message') || ''].join('\n');
       location.href = 'mailto:hello.neesil@gmail.com?subject=' + encodeURIComponent('BugSeed: ' + d.get('wants')) + '&body=' + encodeURIComponent(body);
       err.textContent = 'Your mail app should open with the email filled in. Press send there.';
-      return;
-    }
+    };
+    var url = f.getAttribute('data-endpoint');
+    if (!url) { mail(); return; }
     var b = f.querySelector('button'); b.disabled = true; err.textContent = 'Sending...';
-    fetch(url, { method: 'POST', mode: 'no-cors', body: d }).then(function () {
-      f.querySelector('.fields').hidden = true; f.querySelector('.send').hidden = true;
-      err.textContent = 'Thank you, ' + name + '. We got it and will reply to ' + email + ' soon.';
-    }).catch(function () {
-      b.disabled = false;
-      err.textContent = 'That did not go through. Please email hello.neesil@gmail.com instead.';
-    });
+    fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: d })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || String(j.success) !== 'true') throw new Error('not sent');
+        f.querySelector('.fields').hidden = true; f.querySelector('.send').hidden = true;
+        err.textContent = 'Thank you, ' + name + '. We got it and will reply to ' + email + ' soon.';
+      })
+      .catch(function () { b.disabled = false; mail(); });
   });
 })();
 </script>
