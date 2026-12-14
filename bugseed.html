@@ -72,6 +72,46 @@
   </div>
 </section>
 
+<section id="use">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>What can I do with it?</h2>
+      <p class="lead">Think of a teacher who hides small mistakes in a correct answer sheet and watches whether your answer checker notices each one. BugSeed does that to your RTL, and your testbench is the checker.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>Check your testbench before a review, viva or demo</h3><p>One command gives you a strength score and the list of bugs your tests let through. Fix the holes before your guide, examiner or customer finds them.</p></li>
+      <li><h3>Know exactly what to test next</h3><p>Every missed bug points at a line and a situation no test covers: a flag nobody checks, a reset in the middle of a frame, a counter at its wrap point. That is your to-do list.</p></li>
+      <li><h3>Get the missing tests written for you</h3><p>For each missed bug, BugSeed writes a short self-checking test that catches it, already checked in simulation, and picks the smallest set you need.</p></li>
+      <li><h3>Make the design itself better</h3><p>A bug that no test can ever catch often sits on a line of RTL that does nothing. In our UART example, the last 9 missed bugs pointed at 5 such lines. We tidied them, the design got smaller, and the score went to 100%.</p></li>
+      <li><h3>Show proof of quality</h3><p>Put the score and the HTML report in your project report, thesis or README. "The testbench catches 100% of planted bugs" is a claim anyone can check.</p></li>
+      <li><h3>Compare testbenches fairly</h3><p><code>bugseed grade</code> runs many testbenches (team members, versions, AI-written ones) against the same planted bugs and ranks them, with feedback for each.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band on-ink" id="kit">
+  <div class="container">
+    <div class="grid split-head">
+      <h2>Building an RTL project? Get the kit.</h2>
+      <p class="lead">One zip for M.Tech and B.Tech VLSI projects, FPGA designs and research blocks: BugSeed, a 6-page guide, an RTL coding standard, a testbench standard, templates, and a worked example.</p>
+    </div>
+    <div class="grid case">
+      <div class="text">
+        <h3>What's inside</h3>
+        <p><b>RTL coding standard</b>: 30 short rules (headers, resets, no latches, named states, sized constants, synchronisers), each with the reason. <b>Testbench standard</b>: 21 rules for a testbench that actually fails when the design is wrong (self-checking, <code>!==</code>, reference model, mid-run reset, corner cases, watchdog). <b>Templates</b> for both, a <b>checklist</b>, and BugSeed 0.10 with its install script.</p>
+        <p>The <b>worked example</b> is a UART transmitter: a typical first testbench scores 54.7%, one written to the standard scores 85.9%, and after BugSeed pointed at 5 lines that did nothing, the cleaned design scores 100%. Real runs, with the reports included.</p>
+        <p><a class="btn btn--small" href="downloads/BugSeed_RTL_Project_Kit.zip" download>Download the RTL project kit</a> <a href="downloads/BugSeed_RTL_Project_Guide.pdf">read the guide (PDF)</a></p>
+      </div>
+      <pre class="term" aria-label="Commands to install BugSeed and run the kit example"><span class="p">$</span> unzip BugSeed_RTL_Project_Kit.zip
+<span class="p">$</span> cd BugSeed_RTL_Project_Kit/install
+<span class="p">$</span> bash install_bugseed.sh &amp;&amp; source ~/.bashrc
+<span class="p">$</span> cd ../example/uart_tx
+<span class="p">$</span> bugseed run
+Overall testbench strength: 100.0%  (59/59 planted bugs caught)</pre>
+    </div>
+  </div>
+</section>
+
 <section id="why">
   <div class="container">
     <div class="grid split-head">
