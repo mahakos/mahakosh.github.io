@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Chivo+Mono:wght@400;500;800&family=Figtree:ital,wght@0,400..800;1,400&family=Noto+Sans+Telugu:wght@700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.5.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.5.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in Verilog and SystemVerilog RTL, and writes a test for each missed bug.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for academic, research, personal and open-source use"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BugSeed","softwareVersion":"0.6.0","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (WSL)","url":"https://mahakos.github.io/mahakosh.github.io/bugseed.html","downloadUrl":"https://mahakos.github.io/mahakosh.github.io/downloads/bugseed-0.6.0-py3-none-any.whl","description":"Grades a hardware testbench by planting realistic bugs in Verilog and SystemVerilog RTL, and writes a test for each missed bug.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free for academic, research, personal and open-source use"},"publisher":{"@id":"https://mahakos.github.io/mahakosh.github.io/#neesil"}}
 </script>
 </head>
 <body>
@@ -61,7 +61,7 @@
     <div class="grid">
       <h1>Your tests pass. Would they catch a bug?</h1>
       <p class="lead">BugSeed plants small, realistic bugs in your Verilog or SystemVerilog, one at a time, and reruns your own tests on each. You get a testbench strength score, the exact bugs your tests missed, and a ready-to-run test that catches each one. Free for students, universities, research labs and open-source projects.</p>
-      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.5.0-py3-none-any.whl" download>Download BugSeed 0.5</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
+      <div class="actions"><a class="btn btn--primary" href="downloads/bugseed-0.6.0-py3-none-any.whl" download>Download BugSeed 0.6</a><a class="btn" href="bugseed-demo-report.html">See a sample report</a></div>
     </div>
     <div class="strip cs-list" aria-label="BugSeed at a glance">
       <div><b>21% → 100%</b><span>strength of the demo testbench (20.7% exactly), before and after adding the tests BugSeed wrote</span></div>
@@ -96,7 +96,7 @@
       <li><h3>1. Plants one bug at a time</h3><p>A flipped comparison, AND that became OR, an off-by-one constant, a forgotten register update, a condition stuck true, a wrong state in an FSM. The kind of slip a designer really makes, each in its own copy of the design.</p></li>
       <li><h3>2. Runs your own tests</h3><p>Whatever command you already use: <code>make</code> with cocotb, a Verilator or Icarus testbench, a UVM run on VCS, Xcelium or Questa, a formal check. A bug counts as caught when a test fails.</p></li>
       <li><h3>3. Sorts out the bugs that don't matter</h3><p>Some changes can never be seen at the outputs. BugSeed checks each missed bug with the open-source Yosys tools and leaves out the ones proved harmless, so your score isn't punished for them.</p></li>
-      <li><h3>4. Writes the missing test</h3><p>For each bug your tests missed, it writes a short input sequence that exposes it, checked in simulation, as a plain Verilog testbench and as a cocotb test. You read it, keep the check that matters, and rerun.</p></li>
+      <li><h3>4. Writes the missing test</h3><p>For each bug your tests missed, it writes a short input sequence that exposes it, checked in simulation, as a plain Verilog testbench and as a cocotb test. You read it, keep the check that matters, and rerun. When one test catches several missed bugs, BugSeed keeps the smallest set that still catches them all, so you add a handful of tests, not dozens.</p></li>
     </ul>
     <div class="tbl">
       <table>
@@ -126,9 +126,9 @@
       <div class="text">
         <h3>Run the demo first</h3>
         <p>A small two-file timer with a deliberately thin test, like many real ones. It scores 20.7%. Add the tests BugSeed writes and it reaches 100%.</p>
-        <p><a class="btn btn--small" href="downloads/bugseed-0.5.0-py3-none-any.whl" download>Download</a> <a href="bugseed-demo-report.html">See the report it makes</a></p>
+        <p><a class="btn btn--small" href="downloads/bugseed-0.6.0-py3-none-any.whl" download>Download</a> <a href="bugseed-demo-report.html">See the report it makes</a></p>
       </div>
-      <pre class="term" aria-label="Commands to install BugSeed and run the demo"><span class="p">$</span> pip install bugseed-0.5.0-py3-none-any.whl cocotb
+      <pre class="term" aria-label="Commands to install BugSeed and run the demo"><span class="p">$</span> pip install bugseed-0.6.0-py3-none-any.whl cocotb
 <span class="p">$</span> bugseed demo my-first-run
 <span class="p">$</span> cd my-first-run
 <span class="p">$</span> bugseed doctor
