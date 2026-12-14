@@ -163,8 +163,35 @@ Ready-made tests for the missed bugs: bugseed-report/tests</pre>
       <li><h3>Works on an air-gapped machine</h3><p>One installer file, no other downloads: <code>pip install --no-index</code>. BugSeed uses only Python's standard library, opens no network connections, has no licence server and sends nothing anywhere. It works on temporary copies, so your design files are never changed. Check the files against the <a href="downloads/SHA256SUMS.txt">SHA-256 sums</a>, and unzip the installer to read every line before you install it.</p></li>
       <li><h3>VHDL, Verilog and SystemVerilog</h3><p>Many defence and space FPGA designs are VHDL, so BugSeed plants bugs shaped like real VHDL slips and writes each missed-bug test as a self-checking VHDL testbench, replayed in GHDL on your own files before it is reported. VHDL-2008 and VHDL-93 both work. Your tests run on the simulator you already use: Questa, VCS, Xcelium, Riviera-PRO, Vivado xsim, GHDL, Verilator or Icarus.</p></li>
       <li><h3>A licence to the lab, not to a person</h3><p>Any team can evaluate it for 60 days. For longer use, the lab or group writes to us on its letterhead and we reply with a free evaluation licence letter in the lab's name, for a fixed period, with no obligation to buy anything. We never name a lab publicly without written permission.</p></li>
-      <li><h3>Help with the first run</h3><p><a href="mailto:hello.neesil@gmail.com?subject=BugSeed%20for%20our%20lab">Write to us</a> for the lab starter pack: install steps, a security note for your IT team, a request letter template and a one-page summary to forward inside the lab. We'll help you get the first block running, free. Please don't send design files.</p></li>
+      <li><h3>Help with the first run</h3><p><a href="#request">Ask us</a> for the lab starter pack: install steps, a security note for your IT team, a request letter template and a one-page summary to forward inside the lab. We'll help you get the first block running, free. Please don't send design files.</p></li>
     </ul>
+  </div>
+</section>
+
+<section id="request">
+  <div class="container grid brief-sec">
+    <div class="head">
+      <h2>Tell us you're trying BugSeed.</h2>
+      <p class="lead">Ask for the lab starter pack, an evaluation licence letter for your lab, or help with the first run. It's free, and the download above never needs this form.</p>
+      <p>Your details go only to Neesil, to answer you. Please don't send RTL or design details here.</p>
+    </div>
+    <form class="brief" id="seed-form" novalidate data-endpoint="">
+      <div class="fields">
+        <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" autocomplete="name" required maxlength="120"></div>
+        <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+        <div class="field wide"><label for="s-org">Lab, institute or company</label><input id="s-org" name="org" autocomplete="organization" maxlength="160" placeholder="e.g. a DRDO lab, an IIT group, a chip startup"></div>
+        <div class="field"><label for="s-who">You are</label><select id="s-who" name="who"><option>Government lab scientist</option><option>University lab or researcher</option><option>Student</option><option>Company engineer</option><option>Other</option></select></div>
+        <div class="field"><label for="s-wants">You'd like</label><select id="s-wants" name="wants"><option>Lab starter pack</option><option>Evaluation licence letter for our lab</option><option>Help with the first run</option><option>News of new versions</option><option>Something else</option></select></div>
+        <div class="field wide"><label for="s-sim">Simulator you use</label><select id="s-sim" name="sim"><option>Not sure yet</option><option>Questa or ModelSim</option><option>Synopsys VCS</option><option>Cadence Xcelium</option><option>Vivado xsim</option><option>GHDL</option><option>Verilator or Icarus</option><option>Other</option></select></div>
+        <div class="field wide"><label for="s-msg">Anything else</label><textarea id="s-msg" name="message" maxlength="2000" placeholder="Language (VHDL, Verilog, SystemVerilog), rough block size, what you'd like to try first"></textarea></div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+      <div class="send">
+        <button class="btn btn--primary" type="submit">Send</button>
+        <p id="seed-note">We reply from hello.neesil@gmail.com, usually within a day.</p>
+      </div>
+      <p class="err" id="seed-err" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -259,6 +286,40 @@ Ready-made tests for the missed bugs: bugseed-report/tests
     <p class="fine">Site text and design © 2026 Neesil, all rights reserved. Code in the verikosh repository is open source under the Apache License 2.0.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var f = document.getElementById('seed-form'); if (!f) return;
+  var err = document.getElementById('seed-err');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = f.name.value.trim(), email = f.email.value.trim();
+    f.email.setAttribute('aria-invalid', 'false');
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      err.textContent = 'Please add your name and a working email.';
+      if (!/@/.test(email)) f.email.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    if (f.website.value) return;
+    var d = new URLSearchParams(new FormData(f)); d.append('page', 'bugseed.html');
+    var url = f.getAttribute('data-endpoint');
+    if (!url) {
+      var body = ['Name: ' + name, 'Email: ' + email, 'Organisation: ' + d.get('org'), 'I am: ' + d.get('who'),
+                  'I would like: ' + d.get('wants'), 'Simulator: ' + d.get('sim'), '', d.get('message') || ''].join('\n');
+      location.href = 'mailto:hello.neesil@gmail.com?subject=' + encodeURIComponent('BugSeed: ' + d.get('wants')) + '&body=' + encodeURIComponent(body);
+      err.textContent = 'Your mail app should open with the email filled in. Press send there.';
+      return;
+    }
+    var b = f.querySelector('button'); b.disabled = true; err.textContent = 'Sending...';
+    fetch(url, { method: 'POST', mode: 'no-cors', body: d }).then(function () {
+      f.querySelector('.fields').hidden = true; f.querySelector('.send').hidden = true;
+      err.textContent = 'Thank you, ' + name + '. We got it and will reply to ' + email + ' soon.';
+    }).catch(function () {
+      b.disabled = false;
+      err.textContent = 'That did not go through. Please email hello.neesil@gmail.com instead.';
+    });
+  });
+})();
+</script>
 <script src="assets/fx.js" defer></script>
 </body>
 </html>
